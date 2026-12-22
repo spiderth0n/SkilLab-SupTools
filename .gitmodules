@@ -1,0 +1,18 @@
+[submodule "pagely"]
+	path = pagely
+	url = https://github.com/spiderth0n/Pagely.git
+[submodule "pkgyard"]
+	path = pkgyard
+	url = https://github.com/spiderth0n/Pkgyard.git
+[submodule "cronbot"]
+	path = cronbot
+	url = https://github.com/spiderth0n/Cronbot.git
+[submodule "notewell"]
+	path = notewell
+	url = https://github.com/spiderth0n/Notewell.git
+[submodule "replin"]
+	path = replin
+	url = https://github.com/spiderth0n/Replin.git
+[submodule "plugtest"]
+	path = plugtest
+	url = https://github.com/spiderth0n/Plugtest.git
