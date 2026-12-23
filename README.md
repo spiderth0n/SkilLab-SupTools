@@ -1,6 +1,6 @@
 # SkilLab-SupTools
 
-The supporting tools for [SkilLab](https://github.com/spiderth0n/SkilLab). Each one already exposes an MCP server and/or an HTTP API, so any agent on any platform can call it. They are included here as Git submodules.
+I gathered the supporting tools for [SkilLab](https://github.com/spiderth0n/SkilLab) in this repo as Git submodules. Each one already exposes an MCP server and/or an HTTP API, so any agent on any platform can call it.
 
 | Folder | Repo | What it does |
 | --- | --- | --- |
