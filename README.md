@@ -1,6 +1,6 @@
 # SkilLab-SupTools
 
-I gathered the supporting tools for [SkilLab](https://github.com/spiderth0n/SkilLab) in this repo as Git submodules. Each one already exposes an MCP server and/or an HTTP API, so any agent on any platform can call it.
+I gathered the supporting tools for [SkilLab](https://github.com/spiderth0n/SkilLab) in this repo as Git submodules. Each one already exposed an MCP server and/or an HTTP API, so any agent on any platform could call it.
 
 | Folder | Repo | What it does |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ git submodule update --init --recursive
 
 Update all tools to their latest commits with `git submodule update --remote`.
 
-Each tool keeps its own licence, README and setup instructions in its own repo.
+I left each tool's licence, README and setup instructions in its own repo.
