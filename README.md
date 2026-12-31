@@ -1,5 +1,7 @@
 # SkilLab-SupTools
 
+> **V2 documentation** for branch `SkilLab-SupTools-V2`. Stable core is `main`; V2 changes reach it only through pull requests. See [SkilLab branches](https://github.com/spiderth0n/SkilLab/blob/SkilLabV2/docs/BRANCHES.md) and [installation on every OS](https://github.com/spiderth0n/SkilLab/blob/SkilLabV2/docs/INSTALL.md).
+
 I gathered the supporting tools for [SkilLab](https://github.com/spiderth0n/SkilLab) in this repo as Git submodules. Each one already exposed an MCP server and/or an HTTP API, so any agent on any platform could call it.
 
 | Folder | Repo | What it does |
@@ -14,7 +16,7 @@ I gathered the supporting tools for [SkilLab](https://github.com/spiderth0n/Skil
 ## Get everything
 
 ```bash
-git clone --recurse-submodules https://github.com/spiderth0n/SkilLab-SupTools.git
+git clone -b SkilLab-SupTools-V2 --recurse-submodules https://github.com/spiderth0n/SkilLab-SupTools.git
 # or, in an existing clone:
 git submodule update --init --recursive
 ```
