@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 20 * * *"  # 02:00 IST nightly
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sanity-redundancy:
+    name: sanity (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Sanity check README and .gitmodules
+        run: |
+          python -c "
+          import configparser, pathlib
+          assert pathlib.Path('README.md').is_file()
+          cp = configparser.ConfigParser()
+          cp.read('.gitmodules', encoding='utf-8')
+          assert len(cp.sections()) >= 4, 'expected submodules'
+          for s in cp.sections():
+              assert cp[s].get('path') and cp[s].get('url')
+          print(f'OK: {len(cp.sections())} submodules configured')
+          "
+
+  integration:
+    name: integration (verify submodule entries)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify submodule gitlink pins
+        run: |
+          git submodule status
+          test "$(git submodule status | wc -l)" -ge 4
